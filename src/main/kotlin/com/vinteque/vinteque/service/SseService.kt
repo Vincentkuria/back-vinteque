@@ -9,7 +9,7 @@ class SseService {
     private var emitter: SseEmitter? = null
 
     fun connect(): SseEmitter{
-        emitter = SseEmitter()
+        emitter = SseEmitter(0L)
 
         emitter?.onCompletion {
             this.emitter=null
@@ -28,11 +28,17 @@ class SseService {
         return emitter!!
     }
 
-    fun send(message : Message){
-        emitter?.send(
-            SseEmitter.event()
-                .name("new_message")
-                .data(message)
-        )
+    fun sendEvent(data: Any,eventName: String) {
+        try {
+            emitter?.send(
+                SseEmitter.event()
+                    .name(eventName)
+                    .data(data)
+            )
+        }catch (e: Exception){
+            emitter?.completeWithError(e)
+            emitter=null
+        }
+
     }
 }

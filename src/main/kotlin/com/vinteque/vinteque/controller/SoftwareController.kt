@@ -80,7 +80,7 @@ class SoftwareController(
         return ResponseEntity.status(HttpStatus.CREATED).body(createdSoftware)
     }
 
-    @PutMapping
+    @PutMapping(consumes=[MediaType.MULTIPART_FORM_DATA_VALUE])
     fun updateSoftware(
         @ModelAttribute softwareUpdateRequestDto: SoftwareUpdateRequestDto
     ): ResponseEntity<Software> {

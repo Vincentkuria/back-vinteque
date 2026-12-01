@@ -20,3 +20,6 @@ server:
 
   tomcat:
     max-part-count: 100
+
+jwt:
+  secret: "afkfanjdnjdfjbgs[aeuiptwhurfkfanjdnjdfjbgs[aeuiptwhurfanjdnjdfjbgs[aeuiptwhurfkfanjdnjdfjbgs[aeuiptwhurqhuripquruifrniuurqpfkfanjdnjdqhuripquruifrniuurqpfkfanjdnjdfjbgs[aeuiptwhurqhuripquruqhuripquruifrniuurqpfkfanjdnjdfjbgs[aeuiptwhurqhuripquruifrniuurqpreifrifnhuiahpwhqeuqr8rruhurrfrybgfgapreifrifnhuiahpwhqeuqr8rruhurrfrybgfgapniuurqpreifrifnhuiahpwhqeuqr8rruhurrfrybgfgapreifrifnhuiahpwhqeuqr8rruhurrfrybgfg"

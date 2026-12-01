@@ -57,7 +57,7 @@ fun SoftwareRequestDto.toSoftware(logoUrl:String?,aboutImgUrl: String?, showcase
         stack = stack,
         showcaseImgs = showcaseImgUrls,
         showcaseBgColor = showcaseBgColor,
-        achievements = achievements,
+        achievements = achievements ,
         mockupImg = mockupImgUrl,
         mockupBgImg = mockupBgImgUrl,
         softwareDescription = softwareDescription,

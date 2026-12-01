@@ -8,7 +8,6 @@ import org.springframework.data.domain.Pageable
 import org.springframework.data.domain.Sort
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import java.time.LocalDateTime
 
 @Service
 class MessageService(
@@ -56,7 +55,7 @@ class MessageService(
     @Transactional
     fun createMessage(message: Message): Message {
         val savedMessage = messageRepository.save(message)
-        sseService.send(savedMessage)
+        sseService.sendEvent(savedMessage,"new_message")
         return savedMessage
     }
 

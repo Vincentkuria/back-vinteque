@@ -15,14 +15,14 @@ import java.util.UUID
 enum class LeadFunnelType { INBOUND, OUTBOUND }
 
 data class Comment(
-    val id: String,
-    val text: String,
-    val dateTime: String,
+    var id: String, // but it's a UUID
+    var text: String,
+    var dateTime: String,// but it's an Instant
 )
 
 data class StageComments(
-    val stageName: String,
-    val comments: List<Comment> = emptyList(),
+    var stageName: String,
+    var comments: List<Comment> = emptyList(),
 )
 
 @Entity
@@ -54,7 +54,7 @@ class Lead(
     @Enumerated(EnumType.STRING)
     @JdbcType(PostgreSQLEnumJdbcType::class)
     @Column(name = "funnel", columnDefinition = "lead_funnel_type")
-    var funnel: LeadFunnelType? = null,
+    var funnel: LeadFunnelType? = LeadFunnelType.OUTBOUND,
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "comments", nullable = false, columnDefinition = "jsonb")

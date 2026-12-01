@@ -83,8 +83,8 @@ class BlogController(
     }
 
     @DeleteMapping("/{id}")
-    fun deleteBlog(@PathVariable id: UUID): ResponseEntity<Void> {
+    fun deleteBlog(@PathVariable id: UUID): ResponseEntity.BodyBuilder {
         blogService.deleteBlog(id)
-        return ResponseEntity.noContent().build()
+        return ResponseEntity.ok()
     }
 }
